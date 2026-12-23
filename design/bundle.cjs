@@ -1,0 +1,5 @@
+const fs=require('node:fs')
+process.chdir(__dirname)
+const read=name=>fs.readFileSync(name,'utf8')
+const html=read('template.html').replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>').replace(/<script src="(.*?)"><\/script>/g,(_,src)=>'<script>'+read(src)+'\n</script>')
+fs.writeFileSync('index.html',html)

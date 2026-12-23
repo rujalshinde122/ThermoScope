@@ -1,0 +1,5 @@
+{
+ "reason":"Unregularized adaptive learning missed the cumulative energy gate. Supplementary paired experiment only. Retain all first-round outcomes.",
+ "protocol":"Use the same 3 seeds, 480 steps, 384 physical observations, replacement rule and audit points. Both arms also receive 512 fixed log-time normalized modal residual constraints spanning Plate 01 including startup. Objective = spatial PDE MSE divided by (0.25 K/s)^2 + modal MSE. Report all outcomes without selecting a replacement production model.",
+ "points":512,"scale":0.25,"energy_limit_pct":5
+}

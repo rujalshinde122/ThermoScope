@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThermoScope · Plate 01 validation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#182a3d;background:#f4f6f9;font:15px/1.5 system-ui;font-variant-numeric:tabular-nums}
+header,.row,section,nav,footer,.scale{display:flex;align-items:center;gap:18px}
+header{background:white;height:62px;border-bottom:1px solid #d5dee7;padding:0 4vw}
+strong{font-size:19px;letter-spacing:-.7px}
+header span{color:#586879}header b{margin-left:auto;color:#146b55}
+main{width:min(1170px,92%);margin:auto}
+h1{font-size:25px;letter-spacing:-.6px;margin:24px 0 3px}p{margin:0 0 15px;color:#50647a}
+select,button{background:white;color:inherit;border:1px solid #cbd4de;border-radius:5px;padding:7px 12px;font:inherit;cursor:pointer}
+section{justify-content:space-evenly;padding:15px 0 22px}
+figure{margin:0;width:min(27vw,35vh,325px);text-align:center}
+figcaption{font-weight:610;margin-bottom:10px}
+canvas{width:100%;display:block;box-shadow:0 4px 14px #17243917}
+.scale{margin-top:13px;font-size:12px;gap:10px}
+.scale i{height:8px;flex:1}
+.row{justify-content:space-between;flex-wrap:wrap}
+footer{padding:12px 0;border-block:1px solid #d5dee7}
+input{flex:1;accent-color:#1859ad}output{width:45px;font-weight:600}
+article{background:white;margin:0 -4vw;padding:0 4vw 24px}
+nav{border-bottom:1px solid #d5dee7}
+button{border:none;border-bottom:3px solid transparent;padding:12px 5px;border-radius:0}
+[aria-pressed=true]{color:#1859ad;border-color:currentColor;font-weight:600}
+#panel{display:grid;grid-template-columns:1.5fr 1fr;gap:4vw;align-items:center;padding-top:20px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:9px;border-bottom:1px solid #e3e9ef}
+td:first-child,th:first-child{text-align:left}
+svg{width:100%;display:block}text{fill:#53637b;font-size:13px}
+@media(max-width:780px){#panel{display:block;overflow:auto}header span{display:none}section{gap:8px}figcaption,.scale,button{font-size:11px}footer{flex-wrap:wrap}footer span{width:100%}}
+</style>
+<header><strong>ThermoScope</strong><span>Research & Compute Lab　 /　 Stage 3 validation</span><b id="status"></b></header>
+<main>
+<div class="row"><h1>Plate 01 · Forward prediction</h1><label>Compare with　<select id="choice"><option value="reference_C">Finite difference · 81 × 81</option><option value="refined_C">Refined solver · 161 × 161</option><option value="saved_C">Original spectral model</option></select></label></div>
+<p>10 W at (50, 100) mm　·　25 °C fixed edges　·　41 × 41 common samples　·　CPU, float64</p>
+<section></section>
+<footer><output></output><input aria-label="Time in seconds" type="range" min="0" max="30" value="30"><span id="frame"></span></footer>
+<article><nav><button>Accuracy</button><button>Energy balance</button><button>Training</button><button>Rod &amp; device checks</button></nav><div id="panel"></div></article>
+</main>
+<script>
+const data=__RESULTS__
+const $=q=>document.querySelector(q),m=data.metrics,c=m.comparisons
+const fields=Object.fromEntries(Object.entries(data.fields).map(([k,b])=>[k,new Float32Array(Uint8Array.from(atob(b),ch=>ch.charCodeAt(0)).buffer)]))
+const thermal=['#182f70','#215bb4','#148fc6','#20beb8','#8bda91','#f6df60','#ff8a34','#cf2724'],err=['#f3f2fa','#c6c4ea','#9b87ce','#8249a6','#49166f']
+const palettes=[thermal,err].map(colors=>colors.map(col=>col.slice(1).match(/../g).map(h=>parseInt(h,16))))
+$('section').innerHTML=['PyTorch PINN','Comparator','Absolute difference'].map((s,i)=>'<figure><figcaption>'+s+'</figcaption><canvas width="410" height="410"></canvas><div class="scale">'+(i===2?'0':'25')+'<i style="background:linear-gradient(90deg,'+(i===2?err:thermal).join(',')+')"></i>'+(i===2?'12 mK':'32 °C')+'</div></figure>').join('')
+$('#status').textContent=Object.values(m.checks).filter(Boolean).length+' / '+Object.keys(m.checks).length+' checks passed'
+if(!m.passed)$('#status').style.color='#ab3617'
+let tab=0
+const f=(v,n=3)=>Number(v).toFixed(n)
+function plot(canvas,values,error){
+ const ctx=canvas.getContext('2d'),pal=palettes[+error],img=ctx.createImageData(410,410)
+ for(let y=0;y<410;y++)for(let x=0;x<410;x++){
+ const X=x*40/409,Y=40-y*40/409,j=Math.min(39,Math.floor(X)),k=Math.min(39,Math.floor(Y)),u=X-j,v=Y-k,p=k*41+j
+ const z=((1-u)*values[p]+u*values[p+1])*(1-v)+((1-u)*values[p+41]+u*values[p+42])*v
+ const a=(pal.length-1)*Math.max(0,Math.min(1,z/(error?.012:7))),i=Math.min(Math.floor(a),pal.length-2)
+ const offset=(y*410+x)*4
+ for(let q=0;q<3;q++)img.data[offset+q]=pal[i][q]*(1-a+i)+pal[i+1][q]*(a-i)
+ img.data[offset+3]=255
+ }
+ ctx.putImageData(img,0,0)
+}
+function table(rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.map(s=>i?'<td>'+s+'</td>':'<th>'+s+'</th>').join('')+'</tr>').join('')+'</table>'}
+function chart(series,min,max,unit,xlabel){
+ const colors=['#2265ba','#087c66','#ad5421']
+ let out='<svg viewBox="0 0 580 180" role="img" aria-label="'+unit+' by '+xlabel+'">'
+ for(let j=0;j<=4;j++){
+ let y=12+j*32
+ out+='<text x="42" y="'+(y+4)+'" text-anchor="end">'+f(max-j*(max-min)/4,1)+'</text><path stroke="#dce4ec" d="M48 '+y+'H560"/>'
+ }
+ const n=series[0].length
+ for(let i=0;i<=4;i++)out+='<text x="'+(48+128*i)+'" y="159" text-anchor="middle">'+Math.round(i*(n-1)/4)+'</text>'
+ series.forEach((s,i)=>out+='<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2" points="'+s.map((v,j)=>[48+512*j/(n-1),12+(max-v)*128/(max-min)].join(',')).join(' ')+'"/>')
+ return out+'<text x="305" y="178" text-anchor="middle">'+xlabel+'</text></svg>'
+}
+function show(){
+ const key=$('#choice').value,t=+$('input').value
+ const a=fields.pinn_C.slice(t*1681,(t+1)*1681),b=fields[key].slice(t*1681,(t+1)*1681),d=a.map((v,i)=>Math.abs(v-b[i]))
+ document.querySelectorAll('canvas').forEach((el,i)=>plot(el,[a,b,d][i],i===2))
+ document.querySelectorAll('figcaption')[1].textContent=$('#choice').selectedOptions[0].text
+ $('output').textContent=t+' s'
+ $('#frame').textContent='PINN peak '+f(25+Math.max(...a))+' °C　·　Frame RMSE '+f(1000*Math.sqrt(d.reduce((s,v)=>s+v*v,0)/d.length))+' mK'
+ document.querySelectorAll('button').forEach((el,i)=>el.setAttribute('aria-pressed',i===tab))
+ const e=data.energy[t*20],loss=data.loss.map(r=>Math.log10(+r.residual_mse))
+ const score=key==='reference_C'?c.pinn:key==='saved_C'?c.pinn_vs_saved:c.pinn_vs_fine
+ let content
+ if(tab===0)content=[table([['All frames · mK','MAE','RMSE','Max'],...[[score,'Selected comparison'],[c.pinn,'PyTorch vs 81²'],[c.saved,'Original vs 81²'],[c.ambient,'Constant 25 °C vs 81²']].map(([r,n])=>[n,...[r.mae_K,r.rmse_K,r.maximum_K].map(v=>f(1000*v))])]),'<div><b>Same hotspot in all 30 heated frames</b><p>Both models locate the peak at (50, 100) mm on the 5 mm grid. The original fit has slightly lower RMSE against the 81² solver.</p><p>Refining from 81² to 161² changes the reference by up to '+f(m.refinement.max_81_161_K*1000)+' mK. These are simulation comparisons.</p></div>']
+ if(tab===1)content=['<div><b>Energy · J　 <span style="color:#2265ba">Input</span>　<span style="color:#087c66">Stored</span>　<span style="color:#ad5421">Escaped</span></b>'+chart(['input_J','stored_J','outflow_J'].map(k=>data.energy.filter((_,i)=>i%20===0).map(r=>+r[k])),0,300,'J','Time (s)')+'</div>', '<div><b>At '+t+' s</b><p>'+f(e.input_J)+' J supplied − '+f(e.outflow_J)+' J through edges − '+f(e.stored_J)+' J stored = '+f(e.residual_J)+' J unaccounted for.</p><p>Largest relative gap '+f(m.energy.pinn.worst_imbalance_percent)+'% at 0.05 s. Zero input is evaluated in joules only.</p></div>']
+ if(tab===2)content=['<div><b>Plate · log₁₀ of normalized equation loss</b>'+chart([loss],Math.floor(Math.min(...loss)),Math.ceil(Math.max(...loss)),'log loss','Loss evaluation index')+'</div>','<div><b>Adam followed by L-BFGS</b><p>All '+data.train.plate.parameters+' neural parameters learn a shared time response for 400 spatial modes. Each evaluation checks the differential equation. No measured temperatures enter the fit.</p><p>Independent space-time residual RMS '+f(m.physical_pde.rms_K_s,6)+' K/s. This is a rate, separate from the temperature error.</p></div>']
+ if(tab===3)content=[table([['Analytical rod','Error'],['RMSE',f(m.rod.rmse_K,7)+' °C'],['Largest difference',f(m.rod.max_K,7)+' °C'],['Initial and edge deviation',m.rod.constraint_K.toExponential(2)+' °C']]),'<div><b>PyTorch '+data.device.torch+' · '+data.device.machine+'</b><p>The initial sine wave decays as heat escapes through the ends. Its exact solution provides a check before plate training.</p><p>Metal second derivative test '+(data.device.mps?.second_derivative_ok?'passed':'unverified')+'. All scientific fits ran on the CPU. No speed claim.</p></div>']
+ $('#panel').innerHTML=content.join('')
+}
+$('input').oninput=$('#choice').onchange=show
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{tab=i;show()})
+show()
+</script></html>

@@ -1,0 +1,1 @@
+{"purpose":"Check whether using the second optimizer stage from production helps the paired adaptive and control fits. Exploratory continuation from all six coverage checkpoints. No change to the deployed model.","steps":160,"lr":0.5,"history":30,"acceptance":"same 5 percent energy and 0.05 K RMSE limits as earlier. Keep all failures."}

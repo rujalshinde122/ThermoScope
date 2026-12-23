@@ -1,0 +1,122 @@
+{
+  "protocol": "thermoscope-v1",
+  "host": "Darwin arm64",
+  "backend": "PyTorch",
+  "torchVersion": "2.16.0",
+  "settings": {
+    "seed": 2707,
+    "steps": 20,
+    "calls": 3,
+    "trials": 5,
+    "warmup": 2,
+    "batch": 8192,
+    "rmse_K": 0.05
+  },
+  "rows": [
+    {
+      "name": "CPU \u00b7 1 thread",
+      "train": 79.43001401145011,
+      "predict": 3.831625023546318,
+      "rmse": 0.0010239168165153316,
+      "device": "cpu",
+      "threads": 1,
+      "train_ms": [
+        79.43001401145011,
+        79.44438866494845,
+        79.45894469351818,
+        79.22583333371828,
+        79.2130136784787
+      ],
+      "predict_ms": [
+        3.839111033206185,
+        3.8266666621590653,
+        3.831625023546318,
+        3.837541677057743,
+        3.829278013048073
+      ],
+      "train_cpu_pct": 100.00124132994586,
+      "predict_cpu_pct": 100.00579040630167,
+      "process_highwater_bytes": 256229376,
+      "accelerator_live_bytes": null,
+      "gpu_system_samples": [],
+      "gpu_system_mean_pct": null
+    },
+    {
+      "name": "CPU \u00b7 8 threads",
+      "train": 65.29008333260815,
+      "predict": 1.3955416701113184,
+      "rmse": 0.0010239168165153316,
+      "device": "cpu",
+      "threads": 8,
+      "train_ms": [
+        65.43361100678642,
+        65.44566666707397,
+        65.27568066182236,
+        65.05779165308923,
+        65.29008333260815
+      ],
+      "predict_ms": [
+        1.4136946604897578,
+        1.3880279924099643,
+        1.4038333514084418,
+        1.3766386546194553,
+        1.3955416701113184
+      ],
+      "train_cpu_pct": 178.83587294649024,
+      "predict_cpu_pct": 346.91427973964215,
+      "process_highwater_bytes": 256229376,
+      "accelerator_live_bytes": null,
+      "gpu_system_samples": [],
+      "gpu_system_mean_pct": null
+    },
+    {
+      "name": "Apple GPU \u00b7 MPS",
+      "train": 22.525111329741776,
+      "predict": 0.6678749729568759,
+      "rmse": 0.001023926588679992,
+      "device": "mps:0",
+      "threads": 1,
+      "train_ms": [
+        23.14850001130253,
+        22.56506933675458,
+        22.525111329741776,
+        22.351305349729955,
+        22.32594434948017
+      ],
+      "predict_ms": [
+        0.6901806530853113,
+        0.7072083341578642,
+        0.6505000249793133,
+        0.6620276641721526,
+        0.6678749729568759
+      ],
+      "train_cpu_pct": 128.5173078298773,
+      "predict_cpu_pct": 64.53303648914742,
+      "process_highwater_bytes": 443039744,
+      "accelerator_live_bytes": 328960,
+      "gpu_system_samples": [
+        28,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        67,
+        55,
+        73,
+        75,
+        63,
+        80,
+        64,
+        56,
+        76,
+        57,
+        69
+      ],
+      "gpu_system_mean_pct": 40.1578947368421
+    }
+  ],
+  "failed": []
+}

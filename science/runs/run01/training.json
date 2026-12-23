@@ -1,0 +1,21 @@
+{
+  "rod": {
+    "initial_mse": 0.010382266089860568,
+    "final_mse": 5.847131438073122e-09,
+    "evaluations": 801,
+    "parameters": 321
+  },
+  "rod_test": {
+    "mae_K": 0.00011629648357935921,
+    "rmse_K": 0.0001555362710733307,
+    "max_K": 0.00046546851981332793,
+    "constraint_K": 1.2246467991473533e-15,
+    "passed": true
+  },
+  "plate": {
+    "initial_mse": 0.03216190935293577,
+    "final_mse": 1.4099962287009227e-07,
+    "evaluations": 769,
+    "parameters": 673
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "rod": {
+    "mae_K": 0.00011629648357935921,
+    "rmse_K": 0.0001555362710733307,
+    "max_K": 0.00046546851981332793,
+    "constraint_K": 1.2246467991473533e-15,
+    "passed": true
+  },
+  "comparisons": {
+    "pinn": {
+      "mae_K": 0.00041346919489596603,
+      "rmse_K": 0.0010567566084503798,
+      "maximum_K": 0.010971806087700209,
+      "max_peak_error_K": 0.010971806087700209,
+      "max_position_error_mm": 0.0,
+      "final_peak_C": 31.786600713430534,
+      "final_xy_mm": [
+        50.0,
+        100.0
+      ]
+    },
+    "saved": {
+      "mae_K": 0.0003096621343577715,
+      "rmse_K": 0.0010321708267403934,
+      "maximum_K": 0.010977149429417743,
+      "max_peak_error_K": 0.010977149429417743,
+      "max_position_error_mm": 0.0,
+      "final_peak_C": 31.786737148903995,
+      "final_xy_mm": [
+        50.0,
+        100.0
+      ]
+    },
+    "ambient": {
+      "mae_K": 0.5533589873496445,
+      "rmse_K": 1.168512854870124,
+      "maximum_K": 6.7975725195182335,
+      "max_peak_error_K": 6.7975725195182335,
+      "max_position_error_mm": null,
+      "final_peak_C": 25.0,
+      "final_xy_mm": null
+    },
+    "pinn_vs_saved": {
+      "mae_K": 0.00017929343393959933,
+      "rmse_K": 0.0002498179785533008,
+      "maximum_K": 0.0008242352152331156,
+      "max_peak_error_K": 0.0002545049330791027,
+      "max_position_error_mm": 0.0,
+      "final_peak_C": 31.786600713430534,
+      "final_xy_mm": [
+        50.0,
+        100.0
+      ]
+    },
+    "pinn_vs_fine": {
+      "mae_K": 0.0002239063496482244,
+      "rmse_K": 0.00035244301258857507,
+      "maximum_K": 0.002860249246906754,
+      "max_peak_error_K": 0.002860249246906754,
+      "max_position_error_mm": 0.0,
+      "final_peak_C": 31.786600713430534,
+      "final_xy_mm": [
+        50.0,
+        100.0
+      ]
+    },
+    "saved_vs_fine": {
+      "mae_K": 8.2310000792429e-05,
+      "rmse_K": 0.00025907084148345765,
+      "maximum_K": 0.002885168020678286,
+      "max_peak_error_K": 0.002885168020678286,
+      "max_position_error_mm": 0.0,
+      "final_peak_C": 31.786737148903995,
+      "final_xy_mm": [
+        50.0,
+        100.0
+      ]
+    }
+  },
+  "refinement": {
+    "rms_41_81_K": 0.003127959830597107,
+    "rms_81_161_K": 0.000774673080480311,
+    "ratio": 0.2476608148552953,
+    "max_81_161_K": 0.008111556840793455
+  },
+  "browser_parity": {
+    "saved_K": 7.105427357601002e-15,
+    "reference_K": 4.973799150320701e-14
+  },
+  "bounds": {
+    "pinn": {
+      "initial_K": 0.0,
+      "edge_K": 1.1923922378808944e-15
+    },
+    "saved": {
+      "initial_K": 0.0,
+      "edge_K": 1.6396745980421783e-16
+    },
+    "reference": {
+      "initial_K": 0.0,
+      "edge_K": 0.0
+    }
+  },
+  "physical_pde": {
+    "rms_K_s": 0.000148470433475702,
+    "max_K_s": 0.0010940326475934459,
+    "source_rms_K_s": 0.25892469865767537
+  },
+  "power": {
+    "gaussian_W": 9.999973396306785,
+    "projected_W": 9.999881696021859,
+    "reference": {
+      "41": {
+        "grid_W": 10.0,
+        "interior_W": 9.999717652640605
+      },
+      "81": {
+        "grid_W": 10.000000000000002,
+        "interior_W": 9.999858825734796
+      },
+      "161": {
+        "grid_W": 10.0,
+        "interior_W": 9.999929412671637
+      }
+    }
+  },
+  "energy": {
+    "pinn": {
+      "final_input_J": 300.0,
+      "final_stored_J": 191.89559500402368,
+      "final_outflow_J": 108.05571299802048,
+      "final_residual_J": 0.048691997955842226,
+      "final_imbalance_percent": 0.016230665985280744,
+      "worst_imbalance_percent": 0.22567397664353672,
+      "worst_time_s": 0.05
+    },
+    "saved": {
+      "final_input_J": 300.0,
+      "final_stored_J": 191.94741282557467,
+      "final_outflow_J": 108.0543885292636,
+      "final_residual_J": -0.0018013548382782574,
+      "final_imbalance_percent": 0.0006004516127594192,
+      "worst_imbalance_percent": 0.05323247861207525,
+      "worst_time_s": 0.05
+    }
+  },
+  "final_storage_quadrature_J": 191.89387277489968,
+  "checks": {
+    "analytical_rod": true,
+    "units": true,
+    "axes_and_time": true,
+    "initial_and_edges": true,
+    "source": true,
+    "reference_refines": true,
+    "browser_parity": true,
+    "plate_rmse": true,
+    "beats_ambient": true,
+    "plate_max": true,
+    "peak": true,
+    "position": true,
+    "energy": true
+  },
+  "passed": true,
+  "sha256": {
+    "ui/model.js": "fee1e666145b86193a62828ee9f652cad5732b9ac527a766bebb5983073122fc",
+    "engine/train.py": "44953961c63f7d49a9d76642e8ff6ddbb01a8c371bb2d93480d77fa9d6c0d2c0",
+    "ThermoScope.html": "f74fc6638e7806c2a9cab9fa4697123bf0675076b11ca385a6379e5a6ea186d1",
+    "science/validate.py": "77df39d15d15c38d6e8643bbe4e5fff7f683a715f0dbc40720b65916694cab65",
+    "science/browser-fields.cjs": "65176a2dfaf205d80e73aa8a554727146d204116d3a5c8b73552619fdbe85e9e"
+  }
+}

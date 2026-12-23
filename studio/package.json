@@ -1,0 +1,27 @@
+{
+  "name": "thermoscope-studio",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 127.0.0.1 --port 8730 --strictPort",
+    "build": "tsc --noEmit && vite build && node pack.mjs",
+    "test": "node tests/baseline.mjs && node tests/parity.mjs && node tests/experiments.mjs",
+    "check:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.563.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@types/three": "0.184.1",
+    "playwright-core": "1.66.1",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "vite": "8.2.1"
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "id":"TS-27.1","seed":2704,"modes":24,
+ "materials":{"Aluminium":[194.4,2700,900],"Copper":[385,8960,385],"Steel":[48,7850,470]},
+ "materialNote":"Illustrative constant properties in W/(m K), kg/m³ and J/(kg K). Aluminium uses the original project values.",
+ "ranges":{"width":[160,240],"height":[160,240],"thickness":[1.5,3],"x":[25,75],"y":[25,75],"edge":[15,40],"preheat":[0,4],"power":[5,30]},
+ "units":"width, height, thickness in mm, heater x and y in percent of side, edge in °C, preheat in K (initial sine profile amplitude), power in W",
+ "training":{"cases":48,"pointsPerCase":64,"adam":500,"lbfgs":600,"lr":0.005},
+ "heldOut":[
+ ["Aluminium",200,200,2,25,50,25,0,10],
+ ["Copper",160,240,1.5,25,75,15,0,30],
+ ["Steel",240,160,3,75,25,40,0,5],
+ ["Aluminium",180,220,2.5,45,55,18,2,16],
+ ["Copper",205,175,1.8,65,35,35,4,21],
+ ["Steel",215,235,1.6,50,50,20,3,28],
+ ["Aluminium",240,240,1.5,75,75,40,0,30],
+ ["Copper",240,220,3,30,70,25,0,5],
+ ["Steel",160,160,1.5,25,25,15,0,30],
+ ["Aluminium",160,160,3,50,50,32,4,5],
+ ["Steel",195,210,2.3,55,30,29,0,13],
+ ["Copper",160,160,2,75,50,25,0,10]],
+ "gates":{"rmse_K":0.05,"peak_K":0.25,"final_position_mm":10,"energy_percent":5,"edge_K":1e-8},
+ "rar":{"seeds":[7,11,29],"steps":480,"points":384,"period":120,"replace":96,"candidates":2048,"audit":4096},
+ "investigations":{"seed":2760,"noise_K":[0,0.05,0.2],"counts":[1,3,5],"repeats":10,"pairs":[[50,100],[60,70],[85,110],[90,60]],"powers":[6,12,19,27],"heldOutTimes":"odd seconds","placement":"one extra history; identical noise per paired trial; midpoint baseline; score odd times outside all sampled sites"},
+ "bench":{"seed":2707,"steps":20,"calls":3,"trials":5,"warmup":2,"batch":8192,"rmse_K":0.05}
+}
